@@ -51,7 +51,7 @@ final class ExtBuilder: ObservableObject {
     static var outDir: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("qLOOKS Formats")
     }
-    static let defaultSource = "/Volumes/OWC 6To/TAF/DEV/qLOOKS"
+    static let defaultSource = "/Volumes/OWC 6To/TAF/DEV/APPLICATIONS/qLOOKS"
 
     static func prompt(scope: FormatScope, format: String, exts: String, sample: String, brief: String, src: String) -> String {
         """
