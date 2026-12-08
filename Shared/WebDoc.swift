@@ -55,7 +55,7 @@ enum WebDoc {
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
         <style>
         :root{color-scheme:dark light;--bg:#1e1e1e;--sunk:#181818;--t:#ddd;--ts:#fff;--tm:#aaa;--bd:#333;--ac:#38bdf8}
-        @media (prefers-color-scheme:light){:root{--bg:#fff;--sunk:#f2f2f2;--t:#222;--ts:#111;--tm:#555;--bd:#d4d4d4;--ac:#0369a1}}
+        @media (prefers-color-scheme:light){:root{--bg:#f7f1e3;--sunk:#e6dcc4;--t:#2b2619;--ts:#1c180e;--tm:#5c533d;--bd:#d6c9ab;--ac:#0369a1}}
         html,body{margin:0;background:var(--bg);color:var(--t);font:14px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
         .doc{max-width:860px;margin:0 auto;padding:24px 28px 48px}
         .code{max-width:none;padding:0}

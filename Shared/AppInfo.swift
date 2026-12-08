@@ -263,7 +263,7 @@ enum AppInfo {
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
         <style>
         :root{color-scheme:dark light;--bg:#1e1e1e;--sunk:#181818;--surf:#222;--t:#ddd;--ts:#fff;--tm:#aaa;--bd:#333;--ac:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
-        @media (prefers-color-scheme:light){:root{--bg:#f2f2f2;--sunk:#ebebeb;--surf:#fff;--t:#222;--ts:#111;--tm:#555;--bd:#d4d4d4;--ac:#0369a1;--ok:#047857;--warn:#b45309;--bad:#b91c1c}}
+        @media (prefers-color-scheme:light){:root{--bg:#ece3d0;--sunk:#e6dcc4;--surf:#f7f1e3;--t:#2b2619;--ts:#1c180e;--tm:#5c533d;--bd:#d6c9ab;--ac:#0369a1;--ok:#047857;--warn:#b45309;--bad:#b91c1c}}
         html,body{margin:0;background:var(--bg);color:var(--t);font:13px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
         .wrap{max-width:820px;margin:0 auto;padding:24px 28px 40px}
         header{display:flex;gap:18px;align-items:center;margin-bottom:18px}header img{width:84px;height:84px}

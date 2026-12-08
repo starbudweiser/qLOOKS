@@ -220,7 +220,7 @@ enum GPX {
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
         <style>
         :root{color-scheme:dark light;--bg:#1e1e1e;--surf:#222;--t:#ddd;--ts:#fff;--tm:#aaa;--bd:#333;--ac:#f0591a}
-        @media (prefers-color-scheme:light){:root{--bg:#f2f2f2;--surf:#fff;--t:#222;--ts:#111;--tm:#555;--bd:#d4d4d4}}
+        @media (prefers-color-scheme:light){:root{--bg:#ece3d0;--surf:#f7f1e3;--t:#2b2619;--ts:#1c180e;--tm:#5c533d;--bd:#d6c9ab}}
         html,body{margin:0;background:var(--bg);color:var(--t);font:13px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
         .wrap{max-width:840px;margin:0 auto;padding:20px 24px 32px}h1{font-size:20px;margin:0 0 12px;color:var(--ts)}
         .map{width:100%;border-radius:8px;border:1px solid var(--bd);display:block}

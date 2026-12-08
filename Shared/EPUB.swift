@@ -117,7 +117,7 @@ enum EPUB {
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
         <style>
         :root{color-scheme:dark light;--bg:#1e1e1e;--sunk:#181818;--t:#ddd;--ts:#fff;--tm:#999;--bd:#333;--ac:#38bdf8}
-        @media (prefers-color-scheme:light){:root{--bg:#fff;--sunk:#f4f1ea;--t:#222;--ts:#111;--tm:#666;--bd:#d9d9d9;--ac:#0369a1}}
+        @media (prefers-color-scheme:light){:root{--bg:#f7f1e3;--sunk:#e6dcc4;--t:#2b2619;--ts:#1c180e;--tm:#5c533d;--bd:#d6c9ab;--ac:#0369a1}}
         html,body{margin:0;background:var(--bg);color:var(--t);font:14px/1.55 -apple-system,BlinkMacSystemFont,sans-serif}
         .doc{max-width:820px;margin:0 auto;padding:28px 32px 56px}
         header{display:flex;gap:28px;align-items:flex-start}
