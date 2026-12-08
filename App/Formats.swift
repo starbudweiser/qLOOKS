@@ -43,7 +43,7 @@ enum Formats {
         FormatEntry(name: "QuickTime", exts: ["mov"], category: .video, since: "1.0.0", preview: true, thumbnail: true, noteKey: "fm.note.mov"),
         FormatEntry(name: "Matroska", exts: ["mkv"], category: .video, since: "1.0.0", preview: true, thumbnail: true, noteKey: "fm.note.mkv"),
         // 1.1.0
-        FormatEntry(name: "SVG", exts: ["svg"], category: .image, since: "1.1.0", preview: true, thumbnail: true),
+        FormatEntry(name: "SVG", exts: ["svg"], category: .image, since: "1.1.0", preview: false, thumbnail: true, noteKey: "fm.note.svg"),
         FormatEntry(name: "EPS", exts: ["eps"], category: .image, since: "1.1.0", preview: true, thumbnail: true, noteKey: "fm.note.eps"),
         FormatEntry(name: "Illustrator / FreeHand", exts: ["ai"], category: .image, since: "1.1.0", preview: true, thumbnail: false, noteKey: "fm.note.ai"),
         FormatEntry(name: "STL", exts: ["stl"], category: .model, since: "1.1.0", preview: true, thumbnail: true),
