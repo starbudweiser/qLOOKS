@@ -317,14 +317,33 @@ struct FormatsPage: View {
         }
     }
 
+    private var versionLabel: some View {
+        Text(L.t("fm.version")).socle(Socle.T.label).foregroundStyle(Socle.C.textMuted).fixedSize()
+    }
+
+    private var versionPicker: some View {
+        SocleSegmented(options: Formats.versions, selection: version, label: { $0 }) { version = $0 }
+    }
+
+    private var countLabel: some View {
+        Text(L.t("fm.count", entries.count)).socle(Socle.T.meta).foregroundStyle(Socle.C.textSubtle).fixedSize()
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: Socle.M.space4) {
             Card(title: L.t("fm.title"), subtitle: L.t("fm.sub")) {
-                HStack(spacing: Socle.M.space3) {
-                    Text(L.t("fm.version")).socle(Socle.T.label).foregroundStyle(Socle.C.textMuted)
-                    SocleSegmented(options: Formats.versions, selection: version, label: { $0 }) { version = $0 }
-                    Spacer(minLength: Socle.M.space2)
-                    Text(L.t("fm.count", entries.count)).socle(Socle.T.meta).foregroundStyle(Socle.C.textSubtle)
+                // Une ligne si tout tient ; sinon les versions passent dessous (et défilent) sans couper les libellés.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Socle.M.space3) {
+                        versionLabel
+                        versionPicker
+                        Spacer(minLength: Socle.M.space2)
+                        countLabel
+                    }
+                    VStack(alignment: .leading, spacing: Socle.M.space2) {
+                        HStack { versionLabel; Spacer(minLength: Socle.M.space2); countLabel }
+                        ScrollView(.horizontal, showsIndicators: false) { versionPicker }.defaultScrollAnchor(.trailing).defaultScrollAnchor(.leading, for: .alignment)
+                    }
                 }
                 TextField(L.t("fm.search"), text: $query).textFieldStyle(.plain).socleField()
             }
