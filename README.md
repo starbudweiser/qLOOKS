@@ -22,6 +22,8 @@ qLOOKS is made by Starbudweiser & Claude Code (Anthropic). Part of the **DESKTOP
 - A Quick Look thumbnail extension draws the most filled frame on a checkerboard.
 - A Quick Look preview extension (checkerboard player) exists, but macOS keeps its built-in movie player for `.mov`.
 - `.glb` 3D models: preview with textures and lighting, mouse wheel to zoom. macOS hands these files to its own 3D preview first; to use the qLOOKS one, run `pluginkit -e ignore -i com.apple.SceneKitQLPreviewExtension` (undo with `-e default`). This also turns off Apple's preview for other 3D formats. No `.glb` thumbnail.
+- `.blend` files: rotating 3D model read straight from the file (shapes, base colors, mirror modifier; no textures or other modifiers).
+- `.dds` textures: preview with dimensions, compression and mipmaps.
 - Enable the decoder in System Settings > General > Login Items & Extensions > Media Extensions.
 
 ## Build
@@ -33,6 +35,8 @@ qLOOKS is made by Starbudweiser & Claude Code (Anthropic). Part of the **DESKTOP
 ## Third-party software
 
 qLOOKS statically links a reduced build of [FFmpeg](https://ffmpeg.org) 8.0 (LGPL v2.1+, no GPL or non-free components) to decode video formats macOS cannot read. See [ffmpeg/README.md](ffmpeg/README.md) for the exact configuration and source.
+
+It also statically links the decompression part of [zstd](https://github.com/facebook/zstd) 1.5.7 (BSD license, © Meta Platforms, Inc.), built by `zstd/build_zstd.sh`; the license ships inside the app.
 
 ## Support / Soutenir
 

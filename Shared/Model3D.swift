@@ -40,7 +40,7 @@ struct Mesh {
 
 enum Model3D {
     static let sceneKitExtensions: Set<String> = ["stl", "obj", "ply", "usd", "usda", "usdc", "usdz", "abc", "dae", "scn"]
-    static let customExtensions: Set<String> = ["3mf", "3ds", "lwo", "lws", "gbx", "glb"]
+    static let customExtensions: Set<String> = ["3mf", "3ds", "lwo", "lws", "gbx", "glb", "blend"]
     static let c4dExtensions: Set<String> = ["c4d"]
     static let previewOnlyExtensions: Set<String> = ["max"]
 
@@ -59,7 +59,7 @@ enum Model3D {
     }
 
     /// Z vers le haut pour la plupart des formats d'impression et de DAO : SceneKit est en Y vers le haut.
-    private static let zUp: Set<String> = ["stl", "3mf", "ply", "3ds"]
+    private static let zUp: Set<String> = ["stl", "3mf", "ply", "3ds", "blend"]
 
     static func load(_ url: URL) async -> Loaded? {
         let e = url.pathExtension.lowercased()
@@ -90,6 +90,10 @@ enum Model3D {
         case "glb":
             guard let r = GLB.load(url) else { return nil }
             out.root = r.root; out.triangles = r.triangles; out.pbr = r.pbr
+        case "blend":
+            if let r = Blend.load(url) { out.root = r.root; out.triangles = r.triangles }
+            else if let img = Blend.embeddedThumbnail(url) { out.preview = NSImage(cgImage: img, size: NSSize(width: img.width, height: img.height)); out.note = "preview" }
+            else { return nil }
         case "c4d":
             let r = await C4D.load(url)
             out.root = r.root; out.preview = r.preview; out.triangles = r.triangles; out.note = r.note

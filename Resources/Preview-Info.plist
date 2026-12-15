@@ -17,13 +17,13 @@
 	<key>CFBundlePackageType</key>
 	<string>XPC!</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.6.0</string>
+	<string>1.7.0</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>MacOSX</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>7</string>
+	<string>8</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>15.0</string>
 	<key>NSExtension</key>
@@ -72,6 +72,8 @@
 				<string>fr.stephan.qlooks.lws</string>
 				<string>fr.stephan.qlooks.gbx</string>
 				<string>org.khronos.glb</string>
+				<string>com.microsoft.dds</string>
+				<string>org.blenderfoundation.blender.file</string>
 				<string>org.idpf.epub-container</string>
 				<string>net.maxon.cinema4d.c4d</string>
 				<string>com.adobe.encapsulated-postscript</string>

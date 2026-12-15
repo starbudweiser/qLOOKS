@@ -17,7 +17,9 @@ SWIFTC=(swiftc -O -swift-version 5 -target "$TARGET")
 # FFmpeg réduit (LGPL, statique) : WebM/AVI/WMV/FLV/OGV… ; compilé une seule fois (ffmpeg/build_ffmpeg.sh).
 ./ffmpeg/build_ffmpeg.sh
 FF="$HOME/Library/Caches/qLOOKS-ffmpeg/out"
-FFLAGS=(-import-objc-header "$SRC/ffmpeg/ffshim.h" -Xcc -I"$FF/include" -Xlinker -L"$FF/lib" -Xlinker -lavformat -Xlinker -lavcodec -Xlinker -lswscale -Xlinker -lavutil)
+./zstd/build_zstd.sh
+ZS="$HOME/Library/Caches/qLOOKS-zstd/out"
+FFLAGS=(-Xcc -I"$ZS/include" -Xlinker -L"$ZS/lib" -Xlinker -lzstd -import-objc-header "$SRC/ffmpeg/ffshim.h" -Xcc -I"$FF/include" -Xlinker -L"$FF/lib" -Xlinker -lavformat -Xlinker -lavcodec -Xlinker -lswscale -Xlinker -lavutil)
 
 rm -rf "$WORK"; mkdir -p "$WORK"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/PlugIns"
@@ -26,6 +28,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/PlugIns"
 "${SWIFTC[@]}" -parse-as-library -module-name qLOOKS "${FFLAGS[@]}" -o "$APP/Contents/MacOS/qLOOKS" App/*.swift Shared/*.swift
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+cp "$ZS/LICENSE" "$APP/Contents/Resources/zstd-LICENSE.txt"
 
 # Extensions : point d'entrée _NSExtensionMain, code limité aux API autorisées dans une extension.
 build_ext() {

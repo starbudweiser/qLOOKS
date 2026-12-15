@@ -4,3 +4,4 @@
 #include <libswscale/swscale.h>
 #include <libavutil/imgutils.h>
 #include <libavutil/pixdesc.h>
+#include <zstd.h>   // .blend compressés (voir zstd/build_zstd.sh)

@@ -85,6 +85,9 @@ enum Formats {
         FormatEntry(name: "TrueType / OpenType", exts: ["ttf", "otf", "ttc", "otc", "dfont"], category: .font, since: "1.5.0", preview: true, thumbnail: true, noteKey: "fm.note.font", nameKey: "fm.name.font"),
         // 1.6.0
         FormatEntry(name: "glTF binaire", exts: ["glb"], category: .model, since: "1.6.0", preview: true, thumbnail: false, noteKey: "fm.note.glb"),
+        // 1.7.0
+        FormatEntry(name: "Blender", exts: ["blend"], category: .model, since: "1.7.0", preview: true, thumbnail: true, noteKey: "fm.note.blend"),
+        FormatEntry(name: "DirectDraw Surface", exts: ["dds"], category: .image, since: "1.7.0", preview: true, thumbnail: false, noteKey: "fm.note.dds"),
     ]
 
     static func supported(in version: String) -> [FormatEntry] { all.filter { $0.since.compare(version, options: .numeric) != .orderedDescending } }

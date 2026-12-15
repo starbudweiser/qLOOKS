@@ -23,6 +23,14 @@ final class ThumbnailProvider: QLThumbnailProvider {
             }, nil)
             return
         }
+        if Blend.handles(url), let image = Blend.embeddedThumbnail(url) {
+            let size = Backdrops.fit(CGSize(width: image.width, height: image.height), in: CGRect(origin: .zero, size: maxSize)).size
+            handler(QLThumbnailReply(contextSize: size) { ctx in
+                ctx.interpolationQuality = .high
+                ctx.draw(image, in: CGRect(origin: .zero, size: size)); return true
+            }, nil)
+            return
+        }
         if Model3D.handles(url) {
             Task {
                 guard let loaded = await Model3D.load(url) else { handler(nil, FrameError.unreadable); return }

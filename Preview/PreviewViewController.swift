@@ -50,6 +50,22 @@ final class PreviewViewController: NSViewController, QLPreviewingController {
             }
             return
         }
+        if DDS.handles(url) {
+            Task.detached {
+                let page = DDS.html(for: url)
+                await MainActor.run {
+                    guard let page else { handler(FrameError.unreadable); return }
+                    let web = WKWebView(frame: self.view.bounds, configuration: WKWebViewConfiguration())
+                    let nav = WebNav(done: { handler(nil) })
+                    web.navigationDelegate = nav
+                    self.webNav = nav
+                    self.embed(web)
+                    self.preferredContentSize = CGSize(width: 860, height: 620)
+                    web.loadHTMLString(page, baseURL: nil)
+                }
+            }
+            return
+        }
         if EPUB.handles(url) {
             Task.detached {
                 let page = EPUB.html(for: url)
