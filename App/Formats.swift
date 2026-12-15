@@ -1,5 +1,5 @@
 // qLOOKS — registre des formats pris en charge, version par version. Pour ajouter un format : une ligne dans `all` avec la version
-// qui l'apporte (et, pour une nouvelle version, l'ajouter à `versions`) ; la page « Formats » se met à jour toute seule.
+// qui l'apporte ; la liste des versions et la page « Formats » s'en déduisent.
 import Foundation
 
 enum FormatCategory: String, CaseIterable, Identifiable {
@@ -35,8 +35,8 @@ struct FormatEntry: Identifiable {
 }
 
 enum Formats {
-    /// Versions de qLOOKS, de la plus ancienne à la plus récente.
-    static let versions = ["1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0"]
+    /// Versions ayant apporté un format, de la plus ancienne à la plus récente.
+    static let versions = Set(all.map(\.since)).sorted { $0.compare($1, options: .numeric) == .orderedAscending }
 
     static let all: [FormatEntry] = [
         // 1.0.0
