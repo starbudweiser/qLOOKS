@@ -36,7 +36,7 @@ struct FormatEntry: Identifiable {
 
 enum Formats {
     /// Versions de qLOOKS, de la plus ancienne à la plus récente.
-    static let versions = ["1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0"]
+    static let versions = ["1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0"]
 
     static let all: [FormatEntry] = [
         // 1.0.0
