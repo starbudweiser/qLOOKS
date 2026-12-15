@@ -2,9 +2,26 @@
 import AppKit
 import SceneKit
 
+/// SceneKit fait glisser la vue avec la molette : on la remplace par un zoom (rapprochement vers le centre d'orbite).
+final class ZoomSCNView: SCNView {
+    var onZoom: (() -> Void)?
+
+    override func scrollWheel(with event: NSEvent) {
+        let step = event.scrollingDeltaY * (event.hasPreciseScrollingDeltas ? 0.1 : 1)
+        guard step != 0, let cam = pointOfView else { return }
+        onZoom?()
+        let t = defaultCameraController.target, p = cam.worldPosition
+        let d = SCNVector3(p.x - t.x, p.y - t.y, p.z - t.z)
+        let dist = (d.x * d.x + d.y * d.y + d.z * d.z).squareRoot()
+        guard dist > 0 else { return }
+        let k = min(20, max(0.2, dist * pow(0.9, max(-4, min(4, step))))) / dist
+        cam.worldPosition = SCNVector3(t.x + d.x * k, t.y + d.y * k, t.z + d.z * k)
+    }
+}
+
 @MainActor
 final class ModelView: NSView {
-    private let scn = SCNView()
+    private let scn = ZoomSCNView()
     private let info = NSTextField(labelWithString: "")
     private let holderKey = "turn"
 
@@ -33,6 +50,7 @@ final class ModelView: NSView {
             let scene = Model3D.scene(for: root, pbr: loaded.pbr)
             scn.scene = scene
             scn.allowsCameraControl = true
+            scn.onZoom = { [weak self] in self?.stopTurning() }
             scn.preferredFramesPerSecond = 60
             scn.antialiasingMode = .multisampling4X
             scn.backgroundColor = NSColor(srgbRed: 0.118, green: 0.118, blue: 0.118, alpha: 1)
@@ -44,8 +62,12 @@ final class ModelView: NSView {
 
     required init?(coder: NSCoder) { fatalError() }
 
-    override func mouseDown(with event: NSEvent) {
+    private func stopTurning() {
         scn.scene?.rootNode.childNodes.first?.removeAction(forKey: holderKey)    // l'utilisateur prend la main : fin de la rotation lente
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        stopTurning()
         super.mouseDown(with: event)
     }
 }

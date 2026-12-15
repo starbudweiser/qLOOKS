@@ -21,6 +21,7 @@ qLOOKS is made by Starbudweiser & Claude Code (Anthropic). Part of the **DESKTOP
 - A MediaExtension video decoder (`Decoder.appex`, needs a provisioning profile in `Resources/Decoder.provisionprofile`, not versioned) lets macOS play PNG and Animation `.mov` files, so Quick Look's own player works with the space bar.
 - A Quick Look thumbnail extension draws the most filled frame on a checkerboard.
 - A Quick Look preview extension (checkerboard player) exists, but macOS keeps its built-in movie player for `.mov`.
+- `.glb` 3D models: preview with textures and lighting, mouse wheel to zoom. macOS hands these files to its own 3D preview first; to use the qLOOKS one, run `pluginkit -e ignore -i com.apple.SceneKitQLPreviewExtension` (undo with `-e default`). This also turns off Apple's preview for other 3D formats. No `.glb` thumbnail.
 - Enable the decoder in System Settings > General > Login Items & Extensions > Media Extensions.
 
 ## Build
