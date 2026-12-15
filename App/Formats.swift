@@ -83,6 +83,8 @@ enum Formats {
         FormatEntry(name: "ePUB", exts: ["epub"], category: .document, since: "1.4.0", preview: true, thumbnail: true, noteKey: "fm.note.epub", nameKey: "fm.name.epub"),
         // 1.5.0
         FormatEntry(name: "TrueType / OpenType", exts: ["ttf", "otf", "ttc", "otc", "dfont"], category: .font, since: "1.5.0", preview: true, thumbnail: true, noteKey: "fm.note.font", nameKey: "fm.name.font"),
+        // 1.6.0
+        FormatEntry(name: "glTF binaire", exts: ["glb"], category: .model, since: "1.6.0", preview: true, thumbnail: true, noteKey: "fm.note.glb"),
     ]
 
     static func supported(in version: String) -> [FormatEntry] { all.filter { $0.since.compare(version, options: .numeric) != .orderedDescending } }

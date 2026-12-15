@@ -28,7 +28,7 @@ final class ThumbnailProvider: QLThumbnailProvider {
                 guard let loaded = await Model3D.load(url) else { handler(nil, FrameError.unreadable); return }
                 let side = max(maxSize.width, maxSize.height) * request.scale
                 var image: CGImage?
-                if let root = loaded.root { image = Model3D.snapshot(root, size: CGSize(width: side, height: side)) }
+                if let root = loaded.root { image = Model3D.snapshot(root, size: CGSize(width: side, height: side), pbr: loaded.pbr) }
                 else if let p = loaded.preview { image = p.cgImage(forProposedRect: nil, context: nil, hints: nil) }
                 guard let image else { handler(nil, FrameError.unreadable); return }
                 let fit = Backdrops.fit(CGSize(width: image.width, height: image.height), in: CGRect(origin: .zero, size: maxSize)).size

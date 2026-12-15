@@ -30,7 +30,7 @@ final class ModelView: NSView {
             let dims = [x, y, z].map { f.string(from: NSNumber(value: $0)) ?? "" }.joined(separator: " × ")
             let tri = NumberFormatter(); tri.numberStyle = .decimal; tri.locale = L.locale
             info.stringValue = [loaded.format, L.t("m3d.tris", tri.string(from: NSNumber(value: loaded.triangles)) ?? ""), dims].joined(separator: "  ·  ")
-            let scene = Model3D.scene(for: root)
+            let scene = Model3D.scene(for: root, pbr: loaded.pbr)
             scn.scene = scene
             scn.allowsCameraControl = true
             scn.preferredFramesPerSecond = 60

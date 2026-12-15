@@ -40,7 +40,7 @@ struct Mesh {
 
 enum Model3D {
     static let sceneKitExtensions: Set<String> = ["stl", "obj", "ply", "usd", "usda", "usdc", "usdz", "abc", "dae", "scn"]
-    static let customExtensions: Set<String> = ["3mf", "3ds", "lwo", "lws", "gbx"]
+    static let customExtensions: Set<String> = ["3mf", "3ds", "lwo", "lws", "gbx", "glb"]
     static let c4dExtensions: Set<String> = ["c4d"]
     static let previewOnlyExtensions: Set<String> = ["max"]
 
@@ -55,6 +55,7 @@ enum Model3D {
         var triangles = 0
         var format = ""
         var note: String?
+        var pbr = false                          // matériaux PBR : éclairage par environnement
     }
 
     /// Z vers le haut pour la plupart des formats d'impression et de DAO : SceneKit est en Y vers le haut.
@@ -86,6 +87,9 @@ enum Model3D {
             if let (n, t) = GBX.load(url) { out.root = n; out.triangles = t }
             else if let img = GBX.embeddedThumbnail(url) { out.preview = img; out.note = "preview" }
             else { return nil }
+        case "glb":
+            guard let r = GLB.load(url) else { return nil }
+            out.root = r.root; out.triangles = r.triangles; out.pbr = r.pbr
         case "c4d":
             let r = await C4D.load(url)
             out.root = r.root; out.preview = r.preview; out.triangles = r.triangles; out.note = r.note
@@ -129,8 +133,9 @@ enum Model3D {
 
     // MARK: Scène prête à afficher
 
-    static func scene(for root: SCNNode) -> SCNScene {
+    static func scene(for root: SCNNode, pbr: Bool = false) -> SCNScene {
         let scene = SCNScene()
+        if pbr { scene.lightingEnvironment.contents = environment(); scene.lightingEnvironment.intensity = 1.0 }
         let holder = SCNNode(); holder.addChildNode(root)
         // Centrage et mise à l'échelle : le modèle tient dans une sphère de rayon 1.
         let (lo, hi) = bounds(of: root, in: holder)
@@ -151,6 +156,16 @@ enum Model3D {
         fill.eulerAngles = SCNVector3(0.3, -2.4, 0); scene.rootNode.addChildNode(fill)
         scene.background.contents = NSColor(srgbRed: 0.118, green: 0.118, blue: 0.118, alpha: 1)
         return scene
+    }
+
+    /// Environnement d'éclairage neutre (dégradé ciel / sol, plage lumineuse) pour les matériaux métalliques.
+    static func environment() -> NSImage {
+        let img = NSImage(size: NSSize(width: 512, height: 256))
+        img.lockFocus()
+        NSGradient(colors: [NSColor(white: 0.95, alpha: 1), NSColor(white: 0.65, alpha: 1), NSColor(white: 0.25, alpha: 1)], atLocations: [0, 0.5, 1], colorSpace: .sRGB)?.draw(in: NSRect(x: 0, y: 0, width: 512, height: 256), angle: -90)
+        NSColor.white.setFill(); NSRect(x: 60, y: 150, width: 90, height: 50).fill(); NSRect(x: 340, y: 130, width: 120, height: 40).fill()
+        img.unlockFocus()
+        return img
     }
 
     /// Boîte englobante de toute la hiérarchie, exprimée dans le repère de `space`.
@@ -182,8 +197,8 @@ enum Model3D {
     }
 
     /// Vignette : rendu hors écran.
-    static func snapshot(_ root: SCNNode, size: CGSize) -> CGImage? {
-        let scene = Self.scene(for: root)
+    static func snapshot(_ root: SCNNode, size: CGSize, pbr: Bool = false) -> CGImage? {
+        let scene = Self.scene(for: root, pbr: pbr)
         scene.background.contents = NSColor.clear
         guard let device = MTLCreateSystemDefaultDevice() else { return nil }
         let r = SCNRenderer(device: device, options: nil)
