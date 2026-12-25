@@ -1,0 +1,125 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>qLOOKS · Présentation / Overview</title><style>
+@page { size: 297mm 210mm; margin: 0; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #fff; color: #26231e; font: 11.6pt/1.55 -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, sans-serif; }
+:root { --paper: #f6f2ea; --ink: #26231e; --ink2: #4f493f; --line: #ddd5c8; --accent: #7c4ddb; --dark: #131316; --card: #fffdf9; }
+.serif { font-family: "Iowan Old Style", "Palatino", "Hoefler Text", Georgia, serif; }
+.m { color: var(--accent); }
+.nm { text-transform: none; white-space: nowrap; }
+.side { display: flex; gap: 6mm; align-items: flex-start; }
+.side > .shot { flex: none; }
+.ident { display: flex; gap: 5mm; align-items: center; margin: 0 0 10px; }
+.ident img { width: 16mm; height: 16mm; }
+.page { position: relative; width: 297mm; height: 210mm; overflow: hidden; page-break-after: always; break-after: page; background: var(--paper); padding: 16mm 15mm 14mm 15mm; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.rh { position: absolute; left: 15mm; right: 15mm; top: 7mm; display: flex; justify-content: space-between; font-size: 7.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+.rf { position: absolute; left: 15mm; right: 15mm; bottom: 6mm; display: flex; justify-content: space-between; font-size: 7.8pt; color: var(--ink2); }
+.rf b { color: var(--ink); }
+.bi { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12mm; position: relative; }
+.bi::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: .5pt solid var(--line); }
+.bi > .col { min-width: 0; }
+.tag { display: inline-block; font-size: 7.4pt; letter-spacing: .16em; text-transform: uppercase; color: var(--ink2); margin-bottom: 3px; }
+.kick { font-size: 8.4pt; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+h1, h2, h3, h4 { font-family: "Iowan Old Style", "Palatino", Georgia, serif; font-weight: 600; line-height: 1.12; margin: 0; letter-spacing: -.005em; }
+h2 { font-size: 25pt; margin-bottom: 8px; }
+h3 { font-size: 15.5pt; margin: 12px 0 5px; }
+h4 { font-size: 12pt; margin: 9px 0 3px; font-family: -apple-system, "SF Pro Text", Helvetica, sans-serif; font-weight: 700; }
+p { margin: 0 0 8px; }
+.lead { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 14.5pt; line-height: 1.45; color: #2e2a23; }
+.drop::first-letter { float: left; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 40pt; line-height: .82; padding: 3px 6px 0 0; color: var(--accent); font-weight: 600; }
+ul, ol { margin: 0 0 6px; padding-left: 15px; }
+li { margin: 1.5px 0; }
+code, .mono { font-family: "SF Mono", Menlo, monospace; font-size: 9.6pt; }
+code { background: #ece6da; border-radius: 3px; padding: 0 3px; }
+kbd { font-family: "SF Mono", Menlo, monospace; font-size: 9pt; background: #fff; border: .6pt solid #cfc6b6; border-bottom-width: 1.2pt; border-radius: 3px; padding: 0 4px; }
+pre { background: #1b1b1e; color: #e8e6e3; border-radius: 7px; padding: 8px 10px; font: 9pt/1.45 "SF Mono", Menlo, monospace; white-space: pre-wrap; margin: 4px 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 10.4pt; margin: 4px 0 8px; }
+th { text-align: left; font-weight: 700; font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); border-bottom: 1pt solid var(--ink); padding: 3px 6px 3px 0; }
+td { padding: 4.4px 7px 4.4px 0; border-bottom: .5pt solid var(--line); vertical-align: top; }
+td:first-child { font-weight: 600; padding-right: 14px; }
+.note { background: var(--card); border-left: 2.4pt solid var(--accent); border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 8px 0 10px; font-size: 10.8pt; }
+.note.dark { background: var(--dark); color: #eceae6; border-left-color: #0a84ff; }
+.pull { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 19pt; line-height: 1.22; font-style: italic; color: var(--ink); border-top: 2pt solid var(--accent); padding-top: 8px; margin: 6px 0 10px; }
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0 8mm; margin: 8px 0 10px; }
+.stat { border-top: 1.4pt solid var(--ink); padding-top: 5px; }
+.stat .v { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 27pt; line-height: 1; font-weight: 600; white-space: nowrap; }
+.stat .v small { font-size: 12pt; color: var(--ink2); font-weight: 400; }
+.stat .l { font-size: 9.6pt; color: var(--ink2); margin-top: 3px; }
+figure { margin: 6px 0 8px; }
+figure img, figure svg { display: block; max-width: 100%; }
+figcaption { font-size: 9pt; color: var(--ink2); font-style: italic; margin-top: 5px; }
+.shot { border-radius: 9px; overflow: hidden; box-shadow: 0 1.2mm 4mm rgba(38,35,30,.22), 0 0 0 .4pt rgba(38,35,30,.25); background: #000; }
+.shot img { width: 100%; }
+.full { grid-column: 1 / -1; }
+.band { position: absolute; left: 0; right: 0; background: var(--dark); color: #fff; }
+.card { background: var(--card); border: .5pt solid var(--line); border-radius: 9px; padding: 8px 10px; }
+.card h4 { margin-top: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 8px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 8px; }
+.sw { border-radius: 8px; padding: 8px 8px 6px; font-size: 8.6pt; border: .5pt solid rgba(0,0,0,.12); }
+.sw b { display: block; font-size: 10pt; }
+.pillx { display: inline-block; border-radius: 99px; background: #ece6da; padding: 1px 9px; font-size: 8pt; font-weight: 600; }
+.mk { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 9.6pt; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 1.4pt #fff; }
+.legend { counter-reset: lg; list-style: none; padding: 0; margin: 0; font-size: 10.4pt; }
+.legend li { position: relative; padding-left: 22px; margin: 4px 0; }
+.legend li::before { counter-increment: lg; content: counter(lg); position: absolute; left: 0; top: 1px; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 8.6pt; font-weight: 700; line-height: 15px; text-align: center; }
+
+/* couverture */
+.cover { padding: 0; background: var(--paper); }
+.cover .art { position: absolute; left: 127mm; top: 0; width: 170mm; height: 210mm; object-fit: cover; }
+.cover .plate { position: absolute; left: 15mm; top: 15mm; bottom: 15mm; width: 100mm; padding: 10mm 0 0; display: flex; flex-direction: column; }
+.cover h1 { font-size: 60pt; letter-spacing: -.02em; line-height: 1; margin: 6px 0 8px; }
+.cover .kind { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 22pt; font-style: italic; line-height: 1.18; margin-bottom: 10px; }
+.cover .sub p { font-size: 11.6pt; color: #3a352d; margin-bottom: 5px; }
+.cover .meta { margin-top: auto; font-size: 8.8pt; color: var(--ink2); border-top: .6pt solid var(--line); padding-top: 6px; }
+.cover .meta b { color: var(--ink); }
+
+/* ouverture de chapitre */
+.opener { padding: 0; }
+.opener .art { position: absolute; left: 0; top: 0; width: 112mm; height: 210mm; object-fit: cover; }
+.opener .txt { position: absolute; left: 126mm; right: 15mm; top: 34mm; bottom: 14mm; }
+.opener .num { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 96pt; line-height: .85; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+.opener.right .art { left: auto; right: 0; }
+.opener .one { min-width: 0; }
+.opener.right .txt { left: 15mm; right: 126mm; }
+
+/* sommaire */
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12mm; }
+.toc .it { display: grid; grid-template-columns: 17mm 1fr auto; align-items: baseline; padding: 4.4px 0; border-bottom: .5pt solid var(--line); }
+.toc .it .n { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 17pt; color: var(--accent); }
+.toc .it .t { font-size: 11.4pt; font-weight: 600; }
+.toc .it .p { font-size: 9.6pt; color: var(--ink2); }
+.dark-page { background: var(--dark); color: #eceae6; }
+.dark-page .rh, .dark-page .rf { color: #8d8a85; }
+.dark-page .rf b { color: #fff; }
+.dark-page h2, .dark-page h3 { color: #fff; }
+.dark-page td { border-color: #2e2e33; }
+.dark-page th { color: #9a978f; border-color: #55534e; }
+</style></head><body>
+<section class="page cover"><img class="art" src="../img/cover-presentation.jpg" alt="">
+<div class="plate"><div class="kick">DESKTOP MAC TOOLKIT</div><h1><span class="nm"><span class="m">q</span>LOOKS</span></h1>
+<div class="kind">Présentation<br><span style="color:#5f594d">Overview</span></div>
+<div class="sub"><p>Des aperçus et des vignettes Quick Look pour les fichiers que macOS n'affiche pas, ou affiche mal.</p><p style="color:#4f493f">Quick Look previews and thumbnails for the files macOS does not show, or shows poorly.</p></div>
+<div class="meta"><b>Version 1.7.0</b> · 25 décembre 2026 · December 25, 2026<br>Starbudweiser &amp; Claude Code (Anthropic) · MIT · github.com/starbudweiser/qLOOKS</div></div></section>
+<section class="page "><div class="kick">Sommaire · Contents</div><h2>Sommaire <span style="color:#5f594d;font-style:italic">/ Contents</span></h2><div class="toc" style="margin-top:10px"><div class="it"><span class="n">1</span><span class="t">Pourquoi <span class="nm"><span class="m">q</span>LOOKS</span><br><span style="font-weight:400;color:#5f594d">Why <span class="nm"><span class="m">q</span>LOOKS</span></span></span><span class="p">3</span></div><div class="it"><span class="n">2</span><span class="t">Vidéos à transparence<br><span style="font-weight:400;color:#5f594d">Videos with transparency</span></span><span class="p">6</span></div><div class="it"><span class="n">3</span><span class="t">En bref<br><span style="font-weight:400;color:#5f594d">At a glance</span></span><span class="p">8</span></div><div class="it"><span class="n">4</span><span class="t">Licence et soutien<br><span style="font-weight:400;color:#5f594d">License and support</span></span><span class="p">11</span></div></div><div style="margin-top:10mm;height:78mm;border-radius:10px;background:#eedcc4 url(../img/cover-presentation.jpg) center/cover no-repeat"></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.7.0</span><b>2</b></div></section>
+<section class="page opener"><img class="art" src="../img/video.jpg" alt="">
+<div class="txt"><div class="num">1</div><div class="one"><div class="col">
+<div class="kick">Présentation · Overview</div><h2 style="font-size:30pt">Pourquoi <span class="nm"><span class="m">q</span>LOOKS</span></h2><h2 style="font-size:20pt;color:#5f594d;font-style:italic;margin-bottom:12px">Why <span class="nm"><span class="m">q</span>LOOKS</span></h2>
+<p class="lead">macOS ne décode plus les vidéos QuickTime en PNG ou en Animation, et laisse beaucoup d'autres fichiers sous une icône vide.</p><p class="lead" style="color:#5f594d">macOS no longer decodes PNG or Animation QuickTime videos, and it leaves many other files with a blank icon.</p></div></div></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">q</span>LOOKS</span> · Présentation · Overview</span><span>Présentation · Overview</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Présentation · Overview</div><h2>Une appli, deux extensions</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">One app, two extensions</h2></div></div><div class="bi "><div class="col" lang="fr"><div class="grid2"><div class="card"><h4 style="margin-top:0">Barre d'espace</h4><p style="margin:0">L'extension d'aperçu montre le contenu du fichier : modèle 3D à tourner, liste d'une archive, police dessinée, livre, carte d'un parcours.</p></div><div class="card"><h4 style="margin-top:0">Vignettes du Finder</h4><p style="margin:0">L'extension de vignettes remplace l'icône générique par une image du fichier. Pour une vidéo, elle prend l'image la plus remplie et la pose sur un damier.</p></div><div class="card"><h4 style="margin-top:0">Décodeur vidéo</h4><p style="margin:0">Un décodeur ajouté au système rend les .mov PNG et Animation lisibles par le lecteur de macOS.</p></div><div class="card"><h4 style="margin-top:0">Une fenêtre pour tout régler</h4><p style="margin:0">Fond derrière les vidéos, lecture en boucle, état des extensions, liste des formats et essai d'une vidéo.</p></div></div></div><div class="col" lang="en"><div class="grid2"><div class="card"><h4 style="margin-top:0">Space bar</h4><p style="margin:0">The preview extension shows what is inside the file: a 3D model you can rotate, an archive listing, a drawn font, a book, the map of a track.</p></div><div class="card"><h4 style="margin-top:0">Finder thumbnails</h4><p style="margin:0">The thumbnail extension replaces the generic icon with a picture of the file. For a video it picks the most filled frame and puts it on a checkerboard.</p></div><div class="card"><h4 style="margin-top:0">Video decoder</h4><p style="margin:0">A decoder added to the system lets the macOS player read PNG and Animation .mov files.</p></div><div class="card"><h4 style="margin-top:0">One window for settings</h4><p style="margin:0">Background behind videos, looping, extension status, format list and a video test.</p></div></div></div></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.7.0</span><b>4</b></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">q</span>LOOKS</span> · Présentation · Overview</span><span>Présentation · Overview</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Vignettes · Thumbnails</div><h2>Ce que le Finder peut montrer</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">What the Finder can show</h2></div></div><figure style="margin:4px auto 8px;width:100%"><div class="shot"><img src="../img/thumbs-fr.png" alt="" style=""></div><figcaption><b>Rendus du moteur de vignettes de <span class="nm"><span class="m">q</span>LOOKS</span> sur des fichiers fictifs.</b> &nbsp;·&nbsp; Rendered by the <span class="nm"><span class="m">q</span>LOOKS</span> thumbnail engine from made-up files.</figcaption></figure><div class="bi "><div class="col" lang="fr"><figure><div class="shot" style="width:100%"><img src="../img/tree-fr.png" alt="" style=""></div><figcaption>Aperçu d'une archive fictive : les fichiers se lisent sans rien décompresser sur le disque.</figcaption></figure></div><div class="col" lang="en"><figure><div class="shot" style="width:100%"><img src="../img/tree-en.png" alt="" style=""></div><figcaption>Preview of a made-up archive: files are listed without unpacking anything to disk.</figcaption></figure></div></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.7.0</span><b>5</b></div></section>
+<section class="page opener right"><img class="art" src="../img/start.jpg" alt="">
+<div class="txt"><div class="num">2</div><div class="one"><div class="col">
+<div class="kick">Vidéo · Video</div><h2 style="font-size:30pt">Vidéos à transparence</h2><h2 style="font-size:20pt;color:#5f594d;font-style:italic;margin-bottom:12px">Videos with transparency</h2>
+<p class="lead">Voir le détourage d'une animation sans ouvrir un logiciel de montage.</p><p class="lead" style="color:#5f594d">Check the matte of an animation without opening an editing app.</p></div></div></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">q</span>LOOKS</span> · Présentation · Overview</span><span>Vidéo · Video</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Vidéo · Video</div><h2>Le lecteur sur damier</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">The checkerboard player</h2></div></div><div class="bi "><div class="col" lang="fr"><figure><div class="shot"><img src="../img/trial-fr.png" alt="" style=""></div><figcaption>La page Essai lit une vidéo ProRes 4444 à couche alpha. La barre donne le codec, la taille et la cadence.</figcaption></figure></div><div class="col" lang="en"><figure><div class="shot"><img src="../img/trial-en.png" alt="" style=""></div><figcaption>The Try it page plays a ProRes 4444 video with alpha. The bar shows codec, size and frame rate.</figcaption></figure></div></div><div class="bi "><div class="col" lang="fr"><ul><li>Fond au choix : damier, sombre ou clair.</li><li>Lecture en boucle et curseur pour parcourir les images.</li></ul></div><div class="col" lang="en"><ul><li>Pick the background: checkerboard, dark or light.</li><li>Looping playback and a slider to scrub through frames.</li></ul></div></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.7.0</span><b>7</b></div></section>
+<section class="page opener"><img class="art" src="../img/formats.jpg" alt="">
+<div class="txt"><div class="num">3</div><div class="one"><div class="col">
+<div class="kick">En bref · At a glance</div><h2 style="font-size:30pt">En bref</h2><h2 style="font-size:20pt;color:#5f594d;font-style:italic;margin-bottom:12px">At a glance</h2>
+<p class="lead">Les formats, la configuration requise et les limites.</p><p class="lead" style="color:#5f594d">Formats, requirements and limits.</p></div></div></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">q</span>LOOKS</span> · Présentation · Overview</span><span>En bref · At a glance</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Formats · Formats</div><h2>41 formats en 1.7.0</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">41 formats in version 1.7.0</h2></div></div><div class="bi "><div class="col" lang="fr"><table><tr><th>Famille</th><th>Formats</th></tr><tr><td>Vidéo</td><td>MOV, MKV, WebM, AVI, WMV/ASF, FLV, OGV, RealMedia, MXF, DivX</td></tr><tr><td>Images</td><td>SVG, EPS, AI, DDS</td></tr><tr><td>3D</td><td>STL, OBJ, PLY, USD, Alembic, Collada, SceneKit, 3MF, 3DS, LightWave, Cinema 4D, 3ds Max, GBX, GLB, Blender</td></tr><tr><td>Archives</td><td>ZIP, TAR/TGZ/GZ, RAR, 7-Zip, DMG, dossiers</td></tr><tr><td>Documents</td><td>Markdown, ePUB, polices TrueType et OpenType</td></tr><tr><td>Développement</td><td>code source, fiche des applications et modules</td></tr><tr><td>Cartes</td><td>GPX</td></tr></table></div><div class="col" lang="en"><table><tr><th>Family</th><th>Formats</th></tr><tr><td>Video</td><td>MOV, MKV, WebM, AVI, WMV/ASF, FLV, OGV, RealMedia, MXF, DivX</td></tr><tr><td>Images</td><td>SVG, EPS, AI, DDS</td></tr><tr><td>3D</td><td>STL, OBJ, PLY, USD, Alembic, Collada, SceneKit, 3MF, 3DS, LightWave, Cinema 4D, 3ds Max, GBX, GLB, Blender</td></tr><tr><td>Archives</td><td>ZIP, TAR/TGZ/GZ, RAR, 7-Zip, DMG, folders</td></tr><tr><td>Documents</td><td>Markdown, ePUB, TrueType and OpenType fonts</td></tr><tr><td>Development</td><td>source code, information sheet for apps and bundles</td></tr><tr><td>Maps</td><td>GPX</td></tr></table></div></div><div class="bi "><div class="col" lang="fr"><div class="note">La page Formats de l'appli dit pour chacun s'il a un aperçu, une vignette ou les deux.</div></div><div class="col" lang="en"><div class="note">The Formats page in the app says for each one whether it has a preview, a thumbnail or both.</div></div></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.7.0</span><b>9</b></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">q</span>LOOKS</span> · Présentation · Overview</span><span>En bref · At a glance</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">En bref · At a glance</div><h2>Fiche technique</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">Facts and limits</h2></div></div><div class="bi "><div class="col" lang="fr"><table><tr><th>Sujet</th><th>Détail</th></tr><tr><td>Système</td><td>macOS 15 ou plus, Apple Silicon</td></tr><tr><td>Langues</td><td>français, anglais, espagnol, italien</td></tr><tr><td>Distribution</td><td>zip signé et notarisé sur GitHub, mises à jour par l'appli</td></tr><tr><td>Licence</td><td>MIT, fourni en l'état et sans garantie</td></tr></table></div><div class="col" lang="en"><table><tr><th>Topic</th><th>Detail</th></tr><tr><td>System</td><td>macOS 15 or later, Apple Silicon</td></tr><tr><td>Languages</td><td>French, English, Spanish, Italian</td></tr><tr><td>Distribution</td><td>signed and notarized zip on GitHub, updated by the app</td></tr><tr><td>License</td><td>MIT, provided as is, without warranty</td></tr></table></div></div><div class="bi "><div class="col" lang="fr"><h3>Les limites</h3></div><div class="col" lang="en"><h3>Limits</h3></div></div><div class="bi "><div class="col" lang="fr"><ul><li>Les vidéos décodées par FFmpeg (WebM, AVI, WMV, etc.) n'ont pas de son.</li><li>L'aperçu des SVG et la vignette des DDS restent ceux de macOS.</li><li>Les fichiers GLB n'ont pas de vignette, et leur aperçu demande de couper l'aperçu 3D d'Apple.</li></ul></div><div class="col" lang="en"><ul><li>Videos decoded by FFmpeg (WebM, AVI, WMV and so on) have no sound.</li><li>The SVG preview and the DDS thumbnail are still the macOS ones.</li><li>GLB files have no thumbnail, and their preview requires turning off Apple's 3D preview.</li></ul></div></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.7.0</span><b>10</b></div></section>
+<section class="page "><div class="rh"><span><span class="nm"><span class="m">q</span>LOOKS</span> · Présentation · Overview</span><span>Licence · License</span></div><div class="bi" style="margin-bottom:6px"><div class=col><div class="kick">Licence et soutien · License and support</div><h2>Libre et gratuit</h2></div><div class="col"><div class="kick" style="color:#5f594d">&nbsp;</div><h2 style="color:#5a5448">Free and open source</h2></div></div><div class="bi "><div class="col" lang="fr"><div class="ident"><img src="../../assets/icon_1024.png" alt=""><div class="lead" style="font-size:13pt"><span class="nm"><span class="m">q</span>LOOKS</span> fait partie du DESKTOP MAC TOOLKIT.</div></div></div><div class="col" lang="en"><div class="ident"><img src="../../assets/icon_1024.png" alt=""><div class="lead" style="font-size:13pt"><span class="nm"><span class="m">q</span>LOOKS</span> is part of the DESKTOP MAC TOOLKIT.</div></div></div></div><div class="bi "><div class="col" lang="fr"><span class="tag">Français</span><p class=""><span class="nm"><span class="m">q</span>LOOKS</span> est publié sous <b>licence MIT</b>. Le code source est sur <b>github.com/starbudweiser/qLOOKS</b>.</p><p class="">L'appli embarque une version réduite de FFmpeg 8.0 (LGPL v2.1 ou ultérieure) et la décompression de zstd 1.5.7 (BSD). Elle n'a aucun lien avec Apple ni Video Copilot.</p></div><div class="col" lang="en"><span class="tag">English</span><p class=""><span class="nm"><span class="m">q</span>LOOKS</span> is released under the <b>MIT license</b>. Source code is at <b>github.com/starbudweiser/qLOOKS</b>.</p><p class="">The app includes a reduced build of FFmpeg 8.0 (LGPL v2.1 or later) and the decompression part of zstd 1.5.7 (BSD). It is not affiliated with Apple or Video Copilot.</p></div></div><div class="bi "><div class="col" lang="fr"><div class="note"><b>♥ Soutenir le projet</b> (facultatif, sans contrepartie) : github.com/sponsors/starbudweiser.</div></div><div class="col" lang="en"><div class="note"><b>♥ Support the project</b> (optional, no reward expected): github.com/sponsors/starbudweiser.</div></div></div><div class="rf"><span>DESKTOP MAC TOOLKIT · v1.7.0</span><b>11</b></div></section>
+</body></html>

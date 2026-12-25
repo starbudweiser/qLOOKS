@@ -1,0 +1,15 @@
+{
+  "nom": "qLOOKS",
+  "lettre": 0,
+  "accent": "#7c4ddb",
+  "version": "1.7.0",
+  "date": ["25 décembre 2026", "December 25, 2026"],
+  "collection": "DESKTOP MAC TOOLKIT",
+  "auteurs": "Starbudweiser & Claude Code (Anthropic)",
+  "licence": "MIT",
+  "depot": "github.com/starbudweiser/qLOOKS",
+  "icone": "../../assets/icon_1024.png",
+  "img": "../img",
+  "sortie": "..",
+  "documents": ["presentation", "guide"]
+}
