@@ -28,6 +28,9 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/PlugIns"
 "${SWIFTC[@]}" -parse-as-library -module-name qLOOKS "${FFLAGS[@]}" -o "$APP/Contents/MacOS/qLOOKS" App/*.swift Shared/*.swift
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+# Le catalogue garde le fond coloré quand macOS affiche les icônes en sombre (l'icns seul passe au noir).
+[ -f assets/compile/Assets.car ] || ./assets/make_car.sh
+cp assets/compile/Assets.car "$APP/Contents/Resources/"
 cp "$ZS/LICENSE" "$APP/Contents/Resources/zstd-LICENSE.txt"
 
 # Extensions : point d'entrée _NSExtensionMain, code limité aux API autorisées dans une extension.
